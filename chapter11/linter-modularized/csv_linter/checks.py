@@ -1,7 +1,7 @@
 import re
 import unicodedata
 
-BIDI_CONTROLS_RE = re.compile(r"[\u200e\u200f\u202a-\u202e\u2066-\u2069]")
+BIDI_CONTROLS_RE = re.compile(r"[\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]")
 EASTERN_ARABIC_DIGITS_RE = re.compile(r"[٠-٩۰-۹]")
 ARABIC_DIACRITICS_RE = re.compile(r"[\u0640\u064B-\u065F\u0670]")
 
@@ -27,12 +27,15 @@ def zero_count_columns(df):
 def arabic_bidi_and_digit_anomalies(df):
     """Scans dataframe for Trojan BiDi controls, unnormalized Eastern-Arabic digits, and NFC/Tatweel header drift."""
     bidi_cells = []
+    bidi_headers = []
     eastern_digit_cells = []
     unnormalized_headers = []
 
     for col in df.columns:
         col_str = str(col)
-        norm_col = ARABIC_DIACRITICS_RE.sub("", unicodedata.normalize("NFC", col_str)).strip()
+        if BIDI_CONTROLS_RE.search(col_str):
+            bidi_headers.append(col)
+        norm_col = ARABIC_DIACRITICS_RE.sub("", unicodedata.normalize("NFC", col_str))
         if norm_col != col_str:
             unnormalized_headers.append((col_str, norm_col))
 
@@ -45,6 +48,7 @@ def arabic_bidi_and_digit_anomalies(df):
                     eastern_digit_cells.append((index, column, field))
     return {
         "bidi_cells": bidi_cells,
+        "bidi_headers": bidi_headers,
         "eastern_digit_cells": eastern_digit_cells,
         "unnormalized_headers": unnormalized_headers,
     }

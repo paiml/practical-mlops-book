@@ -14,7 +14,7 @@ def main(arguments):
         sys.exit(0)
 
     target = Path(arguments[-1])
-    if not target.exists():
+    if not target.is_file():
         print(f"Error: ONNX model file not found: {target}", file=sys.stderr)
         sys.exit(1)
 
