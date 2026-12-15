@@ -29,10 +29,13 @@ def arabic_bidi_and_digit_anomalies(df):
     bidi_cells = []
     bidi_headers = []
     eastern_digit_cells = []
+    eastern_digit_headers = []
     unnormalized_headers = []
 
     for col in df.columns:
         col_str = str(col)
+        if EASTERN_ARABIC_DIGITS_RE.search(col_str):
+            eastern_digit_headers.append(col)
         if BIDI_CONTROLS_RE.search(col_str):
             bidi_headers.append(col)
         norm_col = ARABIC_DIACRITICS_RE.sub("", unicodedata.normalize("NFC", col_str))
@@ -50,5 +53,6 @@ def arabic_bidi_and_digit_anomalies(df):
         "bidi_cells": bidi_cells,
         "bidi_headers": bidi_headers,
         "eastern_digit_cells": eastern_digit_cells,
+        "eastern_digit_headers": eastern_digit_headers,
         "unnormalized_headers": unnormalized_headers,
     }

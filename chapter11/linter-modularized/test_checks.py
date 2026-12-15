@@ -22,6 +22,12 @@ class AnomalyTests(unittest.TestCase):
         result = arabic_bidi_and_digit_anomalies(frame)
         self.assertEqual(result['unnormalized_headers'], [('cafe\u0301', 'café'), ('س\u0640عر', 'سعر')])
 
+    def test_eastern_digits_in_headers_without_rows(self):
+        frame = pd.DataFrame(columns=['سنة١', 'سال۲', 'year3', 4])
+        result = arabic_bidi_and_digit_anomalies(frame)
+        self.assertEqual(result['eastern_digit_headers'], ['سنة١', 'سال۲'])
+        self.assertEqual(result['eastern_digit_cells'], [])
+
     def test_eastern_digits_still_reported(self):
         frame = pd.DataFrame({'amount': ['١', '۲', '3']})
         result = arabic_bidi_and_digit_anomalies(frame)

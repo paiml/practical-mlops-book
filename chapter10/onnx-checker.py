@@ -14,7 +14,12 @@ def main(arguments):
         sys.exit(0)
 
     target = Path(arguments[-1])
-    if not target.is_file():
+    try:
+        is_file = target.is_file()
+    except OSError as exc:
+        print(f"Error: cannot access ONNX model file: {target}: {exc.strerror}", file=sys.stderr)
+        sys.exit(1)
+    if not is_file:
         print(f"Error: ONNX model file not found: {target}", file=sys.stderr)
         sys.exit(1)
 
