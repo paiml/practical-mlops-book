@@ -103,7 +103,6 @@ Contributed by readers.
 - [Nikhil Bhargava: Sneaker price predict](https://github.com/nikhil-bhargava/ids-706-fp)
 - [Medical expenditures](https://github.com/joekrinke15/MLModelDeployment)
 - [Flask salary predictor](https://github.com/YisongZou/Flask-Salary-Predictor-with-Random-Forest-Algorithm)
-- [Covid predictor](https://github.com/jingyi-xie/covid-prediction)
 - [Absenteeism at work](https://github.com/shangwenyan/IDS721FinalProject)
 - [Chest X-ray on Baidu](https://github.com/Valarzz/Lung-Health-System)
 - [Streamlit traffic detection](https://github.com/YUA1024/YUA1024)
