@@ -5,7 +5,7 @@ from csv_linter.checks import carriage_returns, unnamed_columns, zero_count_colu
 
 #def carriage_returns(df):
 #    for index, row in df.iterrows():
-#        for column, field in row.iteritems():
+#        for column, field in row.items():
 #            try:
 #                if "\r\n" in field:
 #                    return index, column, field
